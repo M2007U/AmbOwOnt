@@ -44,6 +44,8 @@ async function POwO_loadSounds()
     {
         const getSmallAudioBuffer = await POwO_loadFile(List_URL[i]);
         List_AudioBuffers.push( getSmallAudioBuffer );
+        DivLabel.textContent = "Loaded Sounds : " + i + "/" + List_URL.length + " : " + List_URL[i]
+        DivLabel.style.color = "#00c000"
     }
 
 
@@ -116,7 +118,7 @@ function POwO_IntMainVoid_OnStart()
     for(let i = 0 ; i < List_URL.length ; i++)
     {
         channels.push(POwO_MakeAudioChannel(i, true,0))
-        channels[i].gainNode.gain.setValueAtTime(0.5,adkt.currentTime,0.01)
+        channels[i].gainNode.gain.setValueAtTime(0.1,adkt.currentTime,0.01)
     }
 }
 
